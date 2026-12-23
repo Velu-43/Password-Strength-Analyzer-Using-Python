@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>PasswordGuard | Smart Password Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">✦</span>
+      <span>Password<span class="brand-accent">Guard</span></span>
+    </a>
+    <div class="top-tag"><span class="live-dot"></span> PRIVATE BY DESIGN</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FIRST LINE OF DIGITAL DEFENCE</div>
+      <h1>Make every password<br><span class="gradient-text">count.</span></h1>
+      <p class="hero-copy">Check password strength, understand what makes it safer, and create a stronger one in seconds.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="checker-card panel">
+        <div class="card-heading">
+          <div>
+            <div class="section-kicker">PASSWORD ANALYSER</div>
+            <h2>Test your password</h2>
+          </div>
+          <div class="shield-icon">⌑</div>
+        </div>
+
+        <label class="field-label" for="password">ENTER PASSWORD</label>
+        <div class="password-field">
+          <input id="password" type="password" maxlength="256" placeholder="Type a password to analyse" autocomplete="off" spellcheck="false">
+          <button class="visibility-btn" id="toggleVisibility" type="button" aria-label="Show password">SHOW</button>
+        </div>
+        <div class="privacy-note"><span>●</span> Your password is checked in memory and is never saved.</div>
+
+        <div class="strength-row">
+          <span class="field-label">STRENGTH LEVEL</span>
+          <span id="strengthLabel" class="strength-label neutral">WAITING</span>
+        </div>
+        <div class="meter-track"><div id="strengthMeter" class="meter-fill"></div></div>
+        <p id="strengthMessage" class="strength-message">Enter a password to see your security score.</p>
+
+        <div class="checks-title">SECURITY CHECKLIST</div>
+        <div class="check-grid">
+          <div class="check-item" id="check-length"><span class="check-icon">○</span><span>8+ characters</span></div>
+          <div class="check-item" id="check-long_length"><span class="check-icon">○</span><span>12+ characters</span></div>
+          <div class="check-item" id="check-uppercase"><span class="check-icon">○</span><span>Uppercase letter</span></div>
+          <div class="check-item" id="check-lowercase"><span class="check-icon">○</span><span>Lowercase letter</span></div>
+          <div class="check-item" id="check-number"><span class="check-icon">○</span><span>At least one number</span></div>
+          <div class="check-item" id="check-symbol"><span class="check-icon">○</span><span>Special character</span></div>
+        </div>
+
+        <div class="suggestion-box" id="suggestionBox">
+          <div class="suggestion-heading"><span>✧</span> IMPROVEMENT TIPS</div>
+          <ul id="suggestions"><li>Your personalised tips will appear here.</li></ul>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <div class="generator-card panel">
+          <div class="section-kicker">BUILT-IN TOOL</div>
+          <h2>Password generator</h2>
+          <p class="muted">Create a random password using a secure random generator.</p>
+          <div class="length-heading"><label for="lengthRange">PASSWORD LENGTH</label><strong id="lengthValue">16</strong></div>
+          <input id="lengthRange" class="range" type="range" min="12" max="32" value="16">
+          <button id="generateBtn" class="primary-btn" type="button"><span>✦</span> Generate strong password</button>
+          <div id="generatedWrap" class="generated-wrap hidden">
+            <div class="generated-label">YOUR GENERATED PASSWORD</div>
+            <div class="generated-output">
+              <code id="generatedPassword"></code>
+              <button id="copyBtn" type="button" aria-label="Copy generated password">COPY</button>
+            </div>
+            <div id="copyStatus" class="copy-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="info-card panel">
+          <div class="info-icon">⌁</div>
+          <h3>Small habits. Stronger security.</h3>
+          <p>Use a different password for every account. A password manager can help you create and remember unique passwords.</p>
+          <div class="info-divider"></div>
+          <div class="info-foot"><span class="live-dot"></span> LOCAL DEMO • NO PASSWORD HISTORY</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-note">
+      <span class="note-icon">ⓘ</span>
+      <p><strong>Good to know:</strong> This checker uses basic length and character-variety rules. It does not check breached-password databases or detect every predictable password pattern.</p>
+    </section>
+  </main>
+
+  <footer>BUILT WITH <span>♥</span> USING PYTHON + FLASK <i>·</i> PASSWORDGUARD</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
